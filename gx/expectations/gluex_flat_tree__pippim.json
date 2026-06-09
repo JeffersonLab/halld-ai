@@ -1,0 +1,306 @@
+{
+  "expectations": [
+    {
+      "id": "3f79bbed-2ab5-43e1-af1a-fcece42e6d94",
+      "kwargs": {
+        "column": "run"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "core identity / physics field must be populated"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "60fd2fd9-24f4-416d-a6d1-4502e10c5438",
+      "kwargs": {
+        "column": "event"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "core identity / physics field must be populated"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "01751917-6a63-4bcc-9e77-f03f229c707e",
+      "kwargs": {
+        "column": "kin_chisq"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "core identity / physics field must be populated"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b789e695-f1f5-45c8-aee6-a8bbffe4fa51",
+      "kwargs": {
+        "column": "kin_ndf"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "core identity / physics field must be populated"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b0929cd4-352f-4929-9dc5-7d129913e649",
+      "kwargs": {
+        "column": "beam_E"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "core identity / physics field must be populated"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "98202ec9-f11f-4223-a55e-75bb1b31e008",
+      "kwargs": {
+        "column": "m_pippim"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "core identity / physics field must be populated"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fca02958-495d-4e7b-ac02-6ab9c3abec76",
+      "kwargs": {
+        "column": "pip_beta_time",
+        "mostly": 0.99
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "TOF beta should be present for >=99% of pi+ tracks"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f7851c84-fbf4-421d-b305-db84b04cce41",
+      "kwargs": {
+        "column": "beam_E",
+        "max_value": 12.0,
+        "min_value": 6.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "tagged photon energy must be inside the Hall D tagger range"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "48e1ea03-5221-4887-9453-93c225dbd0cd",
+      "kwargs": {
+        "column": "kin_cl",
+        "max_value": 1.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "a confidence level is a probability in [0,1]"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "419a2693-6067-4183-b163-9ca2423bf737",
+      "kwargs": {
+        "column": "pip_p",
+        "max_value": 12.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "momentum/energy non-negative and below beam energy scale"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "e3036b10-837e-4e03-bbad-3a3cb0a2def9",
+      "kwargs": {
+        "column": "pim_p",
+        "max_value": 12.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "momentum/energy non-negative and below beam energy scale"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "1d7869c3-0b44-48a6-87e6-bb40dd7eecac",
+      "kwargs": {
+        "column": "p_p",
+        "max_value": 12.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "momentum/energy non-negative and below beam energy scale"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d15acdf1-f4dd-497e-997f-0aad75b69cab",
+      "kwargs": {
+        "column": "pip_E",
+        "max_value": 12.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "momentum/energy non-negative and below beam energy scale"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "6854b8d0-e5b2-4e0a-88f4-7563550af313",
+      "kwargs": {
+        "column": "pim_E",
+        "max_value": 12.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "momentum/energy non-negative and below beam energy scale"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "239cbc7c-d2e4-4bb1-878e-52e51d244baf",
+      "kwargs": {
+        "column": "p_E",
+        "max_value": 12.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "momentum/energy non-negative and below beam energy scale"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "21da0fc6-f5c7-4194-9c05-c1d1f2b4ba4b",
+      "kwargs": {
+        "column": "m_pippim",
+        "max_value": 3.0,
+        "min_value": 0.27
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "pi+pi- invariant mass above 2*m_pi and within physical reach"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "49a14baf-e325-450b-b7e8-5cc80ca30ca3",
+      "kwargs": {
+        "column": "run",
+        "value_set": [
+          31000
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "this batch should contain exactly the expected run number"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "370d7c69-7bf3-4315-a028-8ce973a30a1d",
+      "kwargs": {
+        "column": "kin_ndf",
+        "value_set": [
+          7
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "kinematic-fit ndf is fixed by the reaction topology"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "1aedf9a7-7a86-440a-915c-ab055f8577dc",
+      "kwargs": {
+        "column": "kin_chisq",
+        "max_value": 10000.0,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "fit chi^2 is non-negative"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "af5efc65-8e70-49ee-9222-417fd3f58d1d",
+      "kwargs": {
+        "max_value": 100000000,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "batch must be non-empty"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "be9bf34e-e8b1-420a-a072-cde4f66c6d01",
+      "kwargs": {
+        "column": "beam_E",
+        "max_value": 8.7,
+        "min_value": 8.2
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "coherent-peak position should be stable across runs"
+      },
+      "severity": "critical",
+      "type": "expect_column_mean_to_be_between"
+    },
+    {
+      "id": "4da2a64a-3ab3-44e7-99a4-51055f829bce",
+      "kwargs": {
+        "column": "kin_chisq_per_ndf",
+        "max_value": 3.0,
+        "min_value": 0.5
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "kinematic-fit quality scale should be stable across runs"
+      },
+      "severity": "critical",
+      "type": "expect_column_median_to_be_between"
+    }
+  ],
+  "id": "5a798eae-7ff0-42e7-bd99-a0d8f2d8752e",
+  "meta": {
+    "great_expectations_version": "1.18.0"
+  },
+  "name": "gluex_flat_tree__pippim",
+  "notes": null
+}

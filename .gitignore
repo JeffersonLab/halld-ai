@@ -1,0 +1,19 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Data (large, fetched/regenerated — see README quickstart)
+data/
+!data/.gitkeep
+
+# GE outputs (results, Data Docs, local store) — NOT versioned (see docs/policy.md)
+gx/uncommitted/
+results/
+
+# slide build artifacts
+docs/slides/node_modules/
+docs/slides/package-lock.json
+docs/slides/img/
+docs/slides/*.pdf
