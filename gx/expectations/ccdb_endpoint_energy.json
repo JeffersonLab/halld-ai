@@ -1,0 +1,106 @@
+{
+  "expectations": [
+    {
+      "id": "b45f0ff1-1307-4d40-bc29-03bb425bd053",
+      "kwargs": {
+        "max_value": 100000,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "batch must be non-empty"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "9a9f7a66-b196-433e-840b-9745cf973194",
+      "kwargs": {
+        "column": "assignment_id"
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "every run must resolve to a concrete assignment"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "eac202cf-3930-4d2e-80f8-5f3ca3aa3e68",
+      "kwargs": {
+        "column": "variation",
+        "value_set": [
+          "default"
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "production constants come from the default variation; any other name means a test variation leaked into production"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "f946c2b2-5e10-401f-a390-0d725ae36929",
+      "kwargs": {
+        "column": "assignment_id",
+        "max_value": 3,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "constants should not churn: a run period is calibrated by a handful of assignments, not one per run"
+      },
+      "severity": "critical",
+      "type": "expect_column_unique_value_count_to_be_between"
+    },
+    {
+      "id": "fc20c867-d2bd-4fc1-8cff-7061e23fc9e1",
+      "kwargs": {
+        "column": "created",
+        "max_value": "2026-12-31T00:00:00",
+        "min_value": "2026-06-01T00:00:00"
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "assignments must come from the known calibration campaign; a date outside the window means constants changed under us"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "4b0d3b13-c4b5-40fc-810b-f7241736e8a7",
+      "kwargs": {
+        "column": "PHOTON_BEAM_ENDPOINT_ENERGY",
+        "max_value": 12.5,
+        "min_value": 11.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "accelerator endpoint setting in GeV; seed period value 11.683"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "e41c3e45-8d38-4952-bd40-cabcf5e0512a",
+      "kwargs": {
+        "column": "PHOTON_BEAM_ENDPOINT_ENERGY",
+        "max_value": 0.05,
+        "min_value": 0.0
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "drift bound: within one period the endpoint is one setting; spread above 50 MeV means mixed or wrong assignments"
+      },
+      "severity": "critical",
+      "type": "expect_column_stdev_to_be_between"
+    }
+  ],
+  "id": "432cf5e7-bfbb-4748-b7bd-504fd6bf6b9c",
+  "meta": {
+    "great_expectations_version": "1.18.0"
+  },
+  "name": "ccdb_endpoint_energy",
+  "notes": null
+}

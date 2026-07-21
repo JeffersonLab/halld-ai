@@ -1,0 +1,592 @@
+{
+  "expectations": [
+    {
+      "id": "7221af3d-2d58-404c-9284-227f9f1634d3",
+      "kwargs": {
+        "max_value": 100000,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "batch must be non-empty"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "fe35002e-cea6-4b65-ad87-de0d9c23fdab",
+      "kwargs": {
+        "column": "assignment_id"
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "every run must resolve to a concrete assignment"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6afbac99-0e8d-421f-a6ca-af60e69d569b",
+      "kwargs": {
+        "column": "variation",
+        "value_set": [
+          "default"
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "production constants come from the default variation; any other name means a test variation leaked into production"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "a5cdd13e-0023-4e95-b73e-d5e2d13359fb",
+      "kwargs": {
+        "column": "assignment_id",
+        "max_value": 3,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "constants should not churn: a run period is calibrated by a handful of assignments, not one per run"
+      },
+      "severity": "critical",
+      "type": "expect_column_unique_value_count_to_be_between"
+    },
+    {
+      "id": "caa816d6-98fb-42e8-9632-2dad05a7f8da",
+      "kwargs": {
+        "column": "created",
+        "max_value": "2021-01-31T00:00:00",
+        "min_value": "2020-11-01T00:00:00"
+      },
+      "meta": {
+        "ai_readiness_category": "Provenance",
+        "rationale": "assignments must come from the known calibration campaign; a date outside the window means constants changed under us"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "b0907195-585f-4b17-8570-6bd886424494",
+      "kwargs": {
+        "column_set": [
+          "run",
+          "created",
+          "assignment_id",
+          "data_id",
+          "variation",
+          "r0_PID",
+          "r0_m1",
+          "r0_m2",
+          "r0_m3",
+          "r0_m4",
+          "r1_PID",
+          "r1_m1",
+          "r1_m2",
+          "r1_m3",
+          "r1_m4",
+          "r2_PID",
+          "r2_m1",
+          "r2_m2",
+          "r2_m3",
+          "r2_m4",
+          "r3_PID",
+          "r3_m1",
+          "r3_m2",
+          "r3_m3",
+          "r3_m4"
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "schema after flattening is fixed by the CCDB table layout"
+      },
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "c17b491b-07c3-4288-a6be-bfd73957a313",
+      "kwargs": {
+        "column": "r0_PID",
+        "value_set": [
+          2.0
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "row 0 of the table holds PID 2; any other value means the table layout changed"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "4ddde51f-69a1-4fe3-8b08-417be2031d80",
+      "kwargs": {
+        "column": "r1_PID",
+        "value_set": [
+          8.0
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "row 1 of the table holds PID 8; any other value means the table layout changed"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "996889ee-c6e9-46ab-9ba3-598219675a20",
+      "kwargs": {
+        "column": "r2_PID",
+        "value_set": [
+          11.0
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "row 2 of the table holds PID 11; any other value means the table layout changed"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "7290239e-686f-42a0-9172-766827333c81",
+      "kwargs": {
+        "column": "r3_PID",
+        "value_set": [
+          14.0
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "row 3 of the table holds PID 14; any other value means the table layout changed"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "e8b4b23d-4220-4208-b7e9-030a27c0d34f",
+      "kwargs": {
+        "column": "r0_m1"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "59584ffe-77fe-4a04-8ba5-3af3b2e252f0",
+      "kwargs": {
+        "column": "r0_m1",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "0d0449d6-b722-41f2-abd2-7da8174cfc68",
+      "kwargs": {
+        "column": "r0_m2"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "63e3d597-0824-4404-ba8a-fd549c4378a5",
+      "kwargs": {
+        "column": "r0_m2",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "f189912d-d511-4f61-941b-7e27707901cc",
+      "kwargs": {
+        "column": "r0_m3"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6bdebe76-80e3-4e6d-a384-2b1bfc687bce",
+      "kwargs": {
+        "column": "r0_m3",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "85bf06ad-1afc-4556-b8bc-b9bd0e5c3c55",
+      "kwargs": {
+        "column": "r0_m4"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "974b0cf6-442f-4320-9557-ef8affc62bd8",
+      "kwargs": {
+        "column": "r0_m4",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "5dc2b056-df88-427b-bbea-a4b120b7f85d",
+      "kwargs": {
+        "column": "r1_m1"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "1aa51254-225f-4447-9739-d9aa06fdf9ed",
+      "kwargs": {
+        "column": "r1_m1",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "200da045-a526-4caa-b293-7a57aefb2871",
+      "kwargs": {
+        "column": "r1_m2"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d7077ff6-a619-4157-b6e8-de47fb30e4d8",
+      "kwargs": {
+        "column": "r1_m2",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d823f7b6-526c-4a68-bccf-ed0d3600cec0",
+      "kwargs": {
+        "column": "r1_m3"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "185f51ba-a331-45fb-b026-d1930b994379",
+      "kwargs": {
+        "column": "r1_m3",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "ca187c30-361b-4a37-997c-8cda4b93577e",
+      "kwargs": {
+        "column": "r1_m4"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fe56a5ec-50d0-4f37-abf7-3188cc5a6e90",
+      "kwargs": {
+        "column": "r1_m4",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "9b27e558-4902-4306-a459-5e36f0c10e54",
+      "kwargs": {
+        "column": "r2_m1"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8bc45ac7-f140-422f-a2a1-71b90907b9f2",
+      "kwargs": {
+        "column": "r2_m1",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "09f92037-c8ff-40b7-92a7-9899e322b921",
+      "kwargs": {
+        "column": "r2_m2"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "9c36ea71-4347-4d6c-bad2-b7a542256575",
+      "kwargs": {
+        "column": "r2_m2",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "9a90ba7c-5d8c-4c61-b0e8-0aaf333d7fbb",
+      "kwargs": {
+        "column": "r2_m3"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "adcb2923-64fd-4e01-90b3-2a5db9674675",
+      "kwargs": {
+        "column": "r2_m3",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "92628a35-2e27-4135-9889-6a576132815e",
+      "kwargs": {
+        "column": "r2_m4"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "35a5455b-ba68-488d-84fa-e85d36c0f4a3",
+      "kwargs": {
+        "column": "r2_m4",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "4c5ee1fb-cf50-47b3-8c1c-31d93ac84a84",
+      "kwargs": {
+        "column": "r3_m1"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "ff488fb9-2a8e-4647-ad16-ccfb15dc923c",
+      "kwargs": {
+        "column": "r3_m1",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "851ad8ea-751e-4b35-8fb2-ed451b3c406a",
+      "kwargs": {
+        "column": "r3_m2"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "826f07c3-e4a2-4c15-afc3-91017081ff0d",
+      "kwargs": {
+        "column": "r3_m2",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "03b4a9b8-0541-45d4-b4f4-112ab4003d73",
+      "kwargs": {
+        "column": "r3_m3"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3efdc78c-0980-46d7-82d7-5835a9760699",
+      "kwargs": {
+        "column": "r3_m3",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "9f6d4231-0540-4e79-acdb-f383dca29e08",
+      "kwargs": {
+        "column": "r3_m4"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every run must have a full grid of time means"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "7bd14620-bf22-468a-be0d-9ba7d5f207c6",
+      "kwargs": {
+        "column": "r3_m4",
+        "max_value": 100.0,
+        "min_value": -100.0
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "time mean must be a finite number of ns"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "9ae9f443-b5ca-43b7-a283-a8a3d9d31f9e",
+  "meta": {
+    "great_expectations_version": "1.18.0"
+  },
+  "name": "ccdb_bcal_time_means",
+  "notes": null
+}

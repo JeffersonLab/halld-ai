@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "68f84590-ff86-4116-954a-8a692574e7af",
+  "name": "gluex_flat_tree__pippim_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "11d5e10b-8193-436e-b396-a9515894268b",
+      "name": "gluex_flat_tree__pippim_validation"
+    }
+  ]
+}

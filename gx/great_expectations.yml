@@ -81,17 +81,41 @@ data_docs_sites:
     site_index_builder:
       class_name: DefaultSiteIndexBuilder
 fluent_datasources:
-  gluex_pandas:
+  halld:
     type: pandas
-    id: 8c53dd94-e330-4efe-92e8-06839febf583
+    id: aa599934-db70-4028-95af-c16d419d9141
     assets:
-      flat_tree:
+      gluex_flat_tree:
         type: dataframe
-        id: 25f2319e-95a1-451e-8128-5f634f12ac5d
+        id: b4d767e6-9820-4dee-b701-5219fe8ee7c2
         batch_metadata: {}
         batch_definitions:
           whole_frame:
-            id: dc701937-3eab-407a-a5b2-20236e45db7d
+            id: 2fbceaca-9f78-413d-a481-57bfb539bc89
+            partitioner:
+      rcdb:
+        type: dataframe
+        id: 2e896ed2-4f4c-4cba-9f53-3e2bf48c88e3
+        batch_metadata: {}
+        batch_definitions:
+          whole_frame:
+            id: 43cfbba8-bede-4743-8cfd-0840d3194246
+            partitioner:
+      ccdb:
+        type: dataframe
+        id: 04d76ae6-2363-4565-973d-6e8a74c140c5
+        batch_metadata: {}
+        batch_definitions:
+          whole_frame:
+            id: 3614aa7c-7534-4a78-9619-a67ec64fcf3c
+            partitioner:
+      cross_check:
+        type: dataframe
+        id: 29c8a606-3c49-453e-a6d7-842facb9589e
+        batch_metadata: {}
+        batch_definitions:
+          whole_frame:
+            id: f2d52318-267e-4b47-911c-c1bf1657f75c
             partitioner:
 analytics_enabled:
 data_context_id: 23dc91da-1b48-4e13-b7e4-b4f440c161c2

@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "7c2081a2-d41a-4591-ade8-f3fd8fda2020",
+  "name": "rcdb_run_conditions_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "109f6941-7adf-41e6-8264-e7af2abf9563",
+      "name": "rcdb_run_conditions_validation"
+    }
+  ]
+}

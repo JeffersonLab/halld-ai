@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "id": "e18da659-b910-486a-8699-12fd08413506",
+      "kwargs": {
+        "max_value": 100000,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "at least one run must have both an RCDB reading and a CCDB assignment, or the comparison silently checked nothing"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "ff9636c0-3b4b-41fc-9cf1-eeb0911b1219",
+      "kwargs": {
+        "column": "beam_energy_ratio"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "both values must be present for every compared run"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "03af8029-4aa1-4ea2-8b79-ec260577c393",
+      "kwargs": {
+        "column": "beam_energy_ratio",
+        "max_value": 1.005,
+        "min_value": 0.995
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "RCDB (MeV) and CCDB (GeV) must describe the same accelerator setting; disagreement means stale constants or a unit error"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "42a2c5bf-2c05-437d-ac7f-ddcedd9ce720",
+  "meta": {
+    "great_expectations_version": "1.18.0"
+  },
+  "name": "beam_energy_rcdb_ccdb_consistency",
+  "notes": null
+}

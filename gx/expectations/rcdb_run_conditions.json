@@ -1,0 +1,161 @@
+{
+  "expectations": [
+    {
+      "id": "bc440763-c14c-4439-a3d2-b15f13f9ee78",
+      "kwargs": {
+        "column": "run"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "every row must carry its run number"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "cd2daf1f-e6d0-449e-aedd-c6a778bc3e7d",
+      "kwargs": {
+        "max_value": 100000,
+        "min_value": 1
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "batch must be non-empty"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "126ee8ca-1499-49c1-bff2-181b9fda374e",
+      "kwargs": {
+        "column": "event_count"
+      },
+      "meta": {
+        "ai_readiness_category": "Completeness",
+        "rationale": "a production run must record how many events it took"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2b884642-10e8-4744-b509-ce47477bbc44",
+      "kwargs": {
+        "column": "event_count",
+        "max_value": 10000000000.0,
+        "min_value": 1.0,
+        "mostly": 0.98
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "production runs take events; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: min 5,884, max 5.9e8"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "a8b9d5ba-fe71-4f2b-b53d-cf117dfc295c",
+      "kwargs": {
+        "column": "beam_current",
+        "max_value": 350.0,
+        "min_value": 0.0,
+        "mostly": 0.9
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "operating window; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: q95 270 nA, max 288 nA"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "856fb490-ce1e-48f0-adab-b50bb2997df8",
+      "kwargs": {
+        "column": "beam_energy",
+        "max_value": 11750.0,
+        "min_value": 11500.0,
+        "mostly": 0.75
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "accelerator setting in MeV; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: 11,683-11,688 for the 79% of production runs with a reading, -1 sentinel for the rest"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "c94e73c3-576a-4f2a-808c-6c7d1c185dd2",
+      "kwargs": {
+        "column": "solenoid_current",
+        "max_value": 1352.0,
+        "min_value": 1345.0
+      },
+      "meta": {
+        "ai_readiness_category": "Comparable",
+        "rationale": "operating current drift guard; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: median 1,348.8 A"
+      },
+      "severity": "critical",
+      "type": "expect_column_median_to_be_between"
+    },
+    {
+      "id": "d1aad7a0-a6d7-4356-a771-491f00839721",
+      "kwargs": {
+        "column": "target_type",
+        "value_set": [
+          "FULL & Ready",
+          "EMPTY & Ready",
+          "OFF",
+          "Cooling",
+          "Filling",
+          "Emptying"
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "target status strings are a fixed vocabulary; anything else is a slow-controls or ingestion problem"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    },
+    {
+      "id": "51cb8bda-6f40-4d23-8e7f-b2d116e83940",
+      "kwargs": {
+        "column": "is_valid_run_end",
+        "mostly": 0.9,
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Anomalies",
+        "rationale": "DAQ-crash rate guard; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: 96% of production runs ended cleanly"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "f2a1088d-4a10-4394-ad8d-1d01f8972fad",
+      "kwargs": {
+        "column": "polarization_angle",
+        "value_set": [
+          -1.0,
+          0.0,
+          45.0,
+          90.0,
+          135.0
+        ]
+      },
+      "meta": {
+        "ai_readiness_category": "Standardization",
+        "rationale": "known radiator configurations; the seed period used -1, 0 and 90"
+      },
+      "severity": "critical",
+      "type": "expect_column_distinct_values_to_be_in_set"
+    }
+  ],
+  "id": "e090c7ff-4fd3-45ae-bd45-40589e3fd0a3",
+  "meta": {
+    "great_expectations_version": "1.18.0"
+  },
+  "name": "rcdb_run_conditions",
+  "notes": null
+}

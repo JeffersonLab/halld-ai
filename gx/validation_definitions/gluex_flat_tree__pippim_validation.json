@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "b4d767e6-9820-4dee-b701-5219fe8ee7c2",
+      "name": "gluex_flat_tree"
+    },
+    "batch_definition": {
+      "id": "2fbceaca-9f78-413d-a481-57bfb539bc89",
+      "name": "whole_frame"
+    },
+    "datasource": {
+      "id": "aa599934-db70-4028-95af-c16d419d9141",
+      "name": "halld"
+    }
+  },
+  "id": "11d5e10b-8193-436e-b396-a9515894268b",
+  "name": "gluex_flat_tree__pippim_validation",
+  "suite": {
+    "id": "5a798eae-7ff0-42e7-bd99-a0d8f2d8752e",
+    "name": "gluex_flat_tree__pippim"
+  }
+}

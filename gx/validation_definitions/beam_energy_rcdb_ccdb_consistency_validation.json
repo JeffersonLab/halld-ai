@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "29c8a606-3c49-453e-a6d7-842facb9589e",
+      "name": "cross_check"
+    },
+    "batch_definition": {
+      "id": "f2d52318-267e-4b47-911c-c1bf1657f75c",
+      "name": "whole_frame"
+    },
+    "datasource": {
+      "id": "aa599934-db70-4028-95af-c16d419d9141",
+      "name": "halld"
+    }
+  },
+  "id": "6bac8b49-525f-492f-b654-05ec0ee7bac8",
+  "name": "beam_energy_rcdb_ccdb_consistency_validation",
+  "suite": {
+    "id": "42a2c5bf-2c05-437d-ac7f-ddcedd9ce720",
+    "name": "beam_energy_rcdb_ccdb_consistency"
+  }
+}

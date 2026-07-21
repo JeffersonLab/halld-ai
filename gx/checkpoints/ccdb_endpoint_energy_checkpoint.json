@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "605d3b07-a6b8-4c5a-a1ba-c9834cd92cd3",
+  "name": "ccdb_endpoint_energy_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "af9af808-c7ab-4dc7-9785-8bb9ea8f9dbc",
+      "name": "ccdb_endpoint_energy_validation"
+    }
+  ]
+}

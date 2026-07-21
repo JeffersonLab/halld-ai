@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "04d76ae6-2363-4565-973d-6e8a74c140c5",
+      "name": "ccdb"
+    },
+    "batch_definition": {
+      "id": "3614aa7c-7534-4a78-9619-a67ec64fcf3c",
+      "name": "whole_frame"
+    },
+    "datasource": {
+      "id": "aa599934-db70-4028-95af-c16d419d9141",
+      "name": "halld"
+    }
+  },
+  "id": "af9af808-c7ab-4dc7-9785-8bb9ea8f9dbc",
+  "name": "ccdb_endpoint_energy_validation",
+  "suite": {
+    "id": "432cf5e7-bfbb-4748-b7bd-504fd6bf6b9c",
+    "name": "ccdb_endpoint_energy"
+  }
+}

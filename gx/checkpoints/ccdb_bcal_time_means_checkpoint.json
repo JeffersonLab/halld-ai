@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "c7060255-4864-4c5c-95c1-63ebf780f359",
+  "name": "ccdb_bcal_time_means_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "8df172a5-a997-4ee1-9ec9-36dc4cddbf46",
+      "name": "ccdb_bcal_time_means_validation"
+    }
+  ]
+}

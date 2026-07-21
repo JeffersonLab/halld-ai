@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "04d76ae6-2363-4565-973d-6e8a74c140c5",
+      "name": "ccdb"
+    },
+    "batch_definition": {
+      "id": "3614aa7c-7534-4a78-9619-a67ec64fcf3c",
+      "name": "whole_frame"
+    },
+    "datasource": {
+      "id": "aa599934-db70-4028-95af-c16d419d9141",
+      "name": "halld"
+    }
+  },
+  "id": "8df172a5-a997-4ee1-9ec9-36dc4cddbf46",
+  "name": "ccdb_bcal_time_means_validation",
+  "suite": {
+    "id": "9ae9f443-b5ca-43b7-a283-a8a3d9d31f9e",
+    "name": "ccdb_bcal_time_means"
+  }
+}

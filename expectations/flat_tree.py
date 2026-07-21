@@ -27,15 +27,22 @@ def _meta(category: str, rationale: str) -> dict:
     return {"ai_readiness_category": category, "rationale": rationale}
 
 
-def build_flat_tree_suite(name: str = "gluex_flat_tree__pippim") -> ExpectationSuite:
+def build(name: str = "gluex_flat_tree__pippim") -> ExpectationSuite:
     """Return an ExpectationSuite for a pi+ pi- (+X) GlueX flat tree.
 
     The suite is deliberately keyed to the *derived* schema produced by
-    :func:`halld_ge.convert.flat_tree_to_dataframe`, not to raw branch names, so
-    it is reusable across reactions that share those observables.
+    :func:`sources.flat_tree.flat_tree_to_dataframe`, not to raw branch names,
+    so it is reusable across reactions that share those observables.
+
+    :param name: suite name; also the key under which GE stores the suite in
+        ``gx/expectations/``.
     """
-    suite = ExpectationSuite(name=name)
-    add = suite.add_expectation
+    # Collect expectations in a plain list and build the suite in one shot at
+    # the end: ExpectationSuite.add_expectation needs an active GE context,
+    # the constructor does not — so build() stays callable before validate()
+    # opens the context.
+    expectations: list = []
+    add = expectations.append
 
     # --- 1. Quality / Completeness -----------------------------------------
     # Identity + core physics columns must always be present.
@@ -128,4 +135,4 @@ def build_flat_tree_suite(name: str = "gluex_flat_tree__pippim") -> ExpectationS
             meta=_meta("Comparable", "kinematic-fit quality scale should be stable across runs"),
         )
     )
-    return suite
+    return ExpectationSuite(name=name, expectations=expectations)

@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "105f5e2f-aeb4-4230-92bb-f99369097e4c",
+  "name": "beam_energy_rcdb_ccdb_consistency_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "6bac8b49-525f-492f-b654-05ec0ee7bac8",
+      "name": "beam_energy_rcdb_ccdb_consistency_validation"
+    }
+  ]
+}
