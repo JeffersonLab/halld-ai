@@ -1,7 +1,7 @@
 {
   "expectations": [
     {
-      "id": "bc440763-c14c-4439-a3d2-b15f13f9ee78",
+      "id": "267e64c8-0b0b-4a5e-9b92-5ce3388eb3d0",
       "kwargs": {
         "column": "run"
       },
@@ -13,7 +13,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "cd2daf1f-e6d0-449e-aedd-c6a778bc3e7d",
+      "id": "166a9d0a-def2-4500-b60b-190f276b9f41",
       "kwargs": {
         "max_value": 100000,
         "min_value": 1
@@ -26,7 +26,7 @@
       "type": "expect_table_row_count_to_be_between"
     },
     {
-      "id": "126ee8ca-1499-49c1-bff2-181b9fda374e",
+      "id": "d20e38c1-bd87-439f-ab9a-c2a1b0215157",
       "kwargs": {
         "column": "event_count"
       },
@@ -38,7 +38,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "2b884642-10e8-4744-b509-ce47477bbc44",
+      "id": "28581d7a-6314-4798-a937-61eee8a2b496",
       "kwargs": {
         "column": "event_count",
         "max_value": 10000000000.0,
@@ -53,7 +53,7 @@
       "type": "expect_column_values_to_be_between"
     },
     {
-      "id": "a8b9d5ba-fe71-4f2b-b53d-cf117dfc295c",
+      "id": "cfe701dc-b7aa-4864-a010-ed8752c079f6",
       "kwargs": {
         "column": "beam_current",
         "max_value": 350.0,
@@ -68,7 +68,7 @@
       "type": "expect_column_values_to_be_between"
     },
     {
-      "id": "856fb490-ce1e-48f0-adab-b50bb2997df8",
+      "id": "485d8c8b-20e6-41bd-8a91-dee10afd1a87",
       "kwargs": {
         "column": "beam_energy",
         "max_value": 11750.0,
@@ -83,7 +83,7 @@
       "type": "expect_column_values_to_be_between"
     },
     {
-      "id": "c94e73c3-576a-4f2a-808c-6c7d1c185dd2",
+      "id": "f2b5ddb4-34af-4599-8fc3-e09b73778103",
       "kwargs": {
         "column": "solenoid_current",
         "max_value": 1352.0,
@@ -91,13 +91,13 @@
       },
       "meta": {
         "ai_readiness_category": "Comparable",
-        "rationale": "operating current drift guard; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: median 1,348.8 A"
+        "rationale": "drift bound on the operating current; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: median 1,348.8 A"
       },
       "severity": "critical",
       "type": "expect_column_median_to_be_between"
     },
     {
-      "id": "d1aad7a0-a6d7-4356-a771-491f00839721",
+      "id": "14030128-e5cc-4b1f-a823-4bcc49e7ca0d",
       "kwargs": {
         "column": "target_type",
         "value_set": [
@@ -117,7 +117,7 @@
       "type": "expect_column_distinct_values_to_be_in_set"
     },
     {
-      "id": "51cb8bda-6f40-4d23-8e7f-b2d116e83940",
+      "id": "36359b89-ddc1-43fc-bb16-3936057c6b2f",
       "kwargs": {
         "column": "is_valid_run_end",
         "mostly": 0.9,
@@ -127,13 +127,13 @@
       },
       "meta": {
         "ai_readiness_category": "Anomalies",
-        "rationale": "DAQ-crash rate guard; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: 96% of production runs ended cleanly"
+        "rationale": "bound on the DAQ-crash rate; seeded from RunPeriod-2026-06 production runs, queried 2026-07-20: 96% of production runs ended cleanly"
       },
       "severity": "critical",
       "type": "expect_column_values_to_be_in_set"
     },
     {
-      "id": "f2a1088d-4a10-4394-ad8d-1d01f8972fad",
+      "id": "614456da-a317-48fe-90dc-e5df06ff7efc",
       "kwargs": {
         "column": "polarization_angle",
         "value_set": [

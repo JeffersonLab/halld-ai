@@ -1,0 +1,80 @@
+{
+  "uid": "halld-validations",
+  "title": "Hall D validation trends",
+  "schemaVersion": 39,
+  "editable": true,
+  "time": { "from": "now-7d", "to": "now" },
+  "refresh": "1m",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Expectation pass rate per run, by suite (%)",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 0 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "halld-sqlite" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "custom": { "drawStyle": "line", "showPoints": "always", "spanNulls": true }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "queryText": "SELECT CAST(strftime('%s', run_time) AS INTEGER) AS time, suite, 100.0 * AVG(success) AS pass_rate FROM validation_results GROUP BY run_time, suite ORDER BY run_time",
+          "rawQueryText": "SELECT CAST(strftime('%s', run_time) AS INTEGER) AS time, suite, 100.0 * AVG(success) AS pass_rate FROM validation_results GROUP BY run_time, suite ORDER BY run_time",
+          "timeColumns": ["time"]
+        }
+      ],
+      "transformations": [
+        { "id": "partitionByValues", "options": { "fields": ["suite"] } }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Observed aggregate values (means, medians, stdevs, counts)",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 9 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "halld-sqlite" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "drawStyle": "line", "showPoints": "always", "spanNulls": true }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "queryText": "SELECT CAST(strftime('%s', run_time) AS INTEGER) AS time, suite || ': ' || COALESCE(column_name, 'table') || ' (' || REPLACE(REPLACE(expectation, 'expect_column_', ''), '_to_be_between', '') || ')' AS metric, observed_value FROM validation_results WHERE observed_value IS NOT NULL AND expectation IN ('expect_column_mean_to_be_between', 'expect_column_median_to_be_between', 'expect_column_stdev_to_be_between', 'expect_column_unique_value_count_to_be_between', 'expect_table_row_count_to_be_between') ORDER BY run_time",
+          "rawQueryText": "SELECT CAST(strftime('%s', run_time) AS INTEGER) AS time, suite || ': ' || COALESCE(column_name, 'table') || ' (' || REPLACE(REPLACE(expectation, 'expect_column_', ''), '_to_be_between', '') || ')' AS metric, observed_value FROM validation_results WHERE observed_value IS NOT NULL AND expectation IN ('expect_column_mean_to_be_between', 'expect_column_median_to_be_between', 'expect_column_stdev_to_be_between', 'expect_column_unique_value_count_to_be_between', 'expect_table_row_count_to_be_between') ORDER BY run_time",
+          "timeColumns": ["time"]
+        }
+      ],
+      "transformations": [
+        { "id": "partitionByValues", "options": { "fields": ["metric"] } }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Failed expectations, newest first",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 18 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "halld-sqlite" },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "queryText": "SELECT run_time, run_name, stage, suite, expectation, column_name, unexpected_percent, element_count FROM validation_results WHERE success = 0 ORDER BY run_time DESC LIMIT 100",
+          "rawQueryText": "SELECT run_time, run_name, stage, suite, expectation, column_name, unexpected_percent, element_count FROM validation_results WHERE success = 0 ORDER BY run_time DESC LIMIT 100",
+          "timeColumns": []
+        }
+      ]
+    }
+  ]
+}

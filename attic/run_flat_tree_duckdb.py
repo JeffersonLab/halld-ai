@@ -6,9 +6,9 @@ the path that scales to whole run periods (millions of combos) without loading
 them into RAM, and it is how we would validate a Hive-partitioned Parquet tree
 (``run=NNNNNN/*.parquet``) in place.
 
-Run:
-
-    uv run python -m halld_ge.run_flat_tree_duckdb data/gluex/flat_data.root
+Parked: blocked by the duckdb-engine dialect bug described in
+``attic/README.md``, and ``duckdb``/``duckdb-engine`` are no longer project
+dependencies. Kept as the starting point for a future scale-out path.
 
 Note the StaticPool / single-connection trick: GE opens several SQLAlchemy
 connections while resolving metrics, so the DuckDB connection that holds our
@@ -26,8 +26,8 @@ import great_expectations as gx
 from sqlalchemy import create_engine
 from sqlalchemy.pool import StaticPool
 
-from halld_ge.convert import flat_tree_to_dataframe
-from halld_ge.suites import build_flat_tree_suite
+from sources.flat_tree import flat_tree_to_dataframe
+from expectations.flat_tree import build as build_flat_tree_suite
 
 REPO = Path(__file__).resolve().parents[2]
 PARQUET_DIR = REPO / "data" / "parquet"
@@ -98,7 +98,7 @@ def main(root_path: str) -> int:
         print(f"[validate] success={result.success}  {passed}/{evaluated} passed")
         if evaluated and passed == 0:
             print("[validate] WARNING: 0 passed -> duckdb-engine dialect bug "
-                  "(empty metric results). See note in source / docs/plan.md.")
+                  "(empty metric results). See attic/README.md.")
             return 2
         return 0 if result.success else 1
     except Exception as exc:  # noqa: BLE001 - surface the known dialect failure

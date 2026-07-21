@@ -1,50 +1,58 @@
 # halld-ai
 
-Great Expectations (GE) data validation for Jefferson Lab **Hall D / GlueX**, as
-part of the AI-readiness (LDRD) effort. Turns GlueX data products into validated,
-deterministic **quality metrics** that map onto the AI-readiness framework
-(Completeness, Anomalies, Duplication, …).
+Great Expectations (GE) validation of Jefferson Lab Hall D (GlueX) data:
+physics flat trees, RCDB run conditions and CCDB calibration constants, with
+every result in one Data Docs site and a Grafana trend dashboard.
 
-## What's here
-
-| Path | What |
-|---|---|
-| [`docs/plan.md`](docs/plan.md) | Integration plan: 3 options (pandas / DuckDB-SQL / CSV), recommendation, per-stage roadmap, what GE can't cover |
-| [`docs/policy.md`](docs/policy.md) | Draft governance policy: repo layout, run modes (new + backfill), thresholds, review, Rucio hand-off |
-| `src/halld_ge/convert.py` | Exporter: GlueX flat ROOT tree → typed pandas DataFrame (uproot, **no ROOT install**) |
-| `src/halld_ge/suites.py` | The GlueX flat-tree expectation suite (the reviewable contract) |
-| `src/halld_ge/run_flat_tree.py` | **Option A** — in-memory pandas → GE (fully working) |
-| `src/halld_ge/run_flat_tree_duckdb.py` | **Option B** — Parquet + DuckDB → GE SQL (data path verified; GE binding blocked, see plan §3) |
-
-## Quickstart
+## Setup
 
 ```bash
 uv sync
-
-# get the real GlueX test tree (public, JeffersonLab/gluex_workshops): gamma p -> pi+ pi- eta p
-curl -sL -o data/gluex/flat_data.root \
-  https://raw.githubusercontent.com/JeffersonLab/gluex_workshops/master/tutorial_2019/session0h/MakeFlatTrees/flat_data.root
-
-# Option A: pandas path (works) — validates 14,407 combos, 22 expectations
-uv run python -m halld_ge.run_flat_tree data/gluex/flat_data.root
-
-# Option B: DuckDB/SQL path (data plumbing verified, GE binding diagnosed)
-uv run python -m halld_ge.run_flat_tree_duckdb data/gluex/flat_data.root
 ```
 
-Option A produces machine-readable metrics in `results/` and HTML Data Docs under
-`gx/uncommitted/data_docs/local_site/index.html`. On the reference tree it reports
-**21/22 expectations pass** and catches a real defect: `pip_beta_time` (TOF β) is
-null in 1.35 % of rows.
+The flat-tree example needs the public reference tree:
 
-## Environment
+```bash
+curl -sL -o data/gluex/flat_data.root \
+  https://raw.githubusercontent.com/JeffersonLab/gluex_workshops/master/tutorial_2019/session0h/MakeFlatTrees/flat_data.root
+```
 
-`uv` + Python 3.12 (GE 1.18 is not yet validated on 3.14). Key deps:
-`great-expectations`, `uproot`, `awkward`, `pandas`, `duckdb`, `scipy`.
+The database examples need network access to `hallddb.jlab.org`. CCDB has no
+PyPI release: clone https://github.com/JeffersonLab/ccdb and put its
+`python/` directory on `PYTHONPATH`, or set `CCDB_HOME` to the checkout.
 
-## Status
+## Examples
 
-- [x] Real GlueX flat tree → pandas → GE, end-to-end, with Data Docs + JSON metrics
-- [x] Parquet-partition + DuckDB pushdown plumbing
-- [ ] Option B GE binding (duckdb-engine dialect bug — `docs/plan.md` §3)
-- [ ] Exporters for raw EVIO4, REST/HDDM; RCDB/CCDB suites; Rucio metadata writer
+Run from the repo root, for example `uv run examples/01_flat_tree.py`.
+
+| Example | Validates |
+|---|---|
+| `01_flat_tree.py` | GlueX flat ROOT tree, one row per particle combo |
+| `02_rcdb_last_runs.py` | run conditions of the 20 newest runs |
+| `03_rcdb_run_period.py` | run conditions of a whole run period |
+| `04_ccdb_constants.py` | calibration constants for a run range, two table shapes |
+| `05_beam_energy_consistency.py` | RCDB beam energy (MeV) against CCDB endpoint energy (GeV) |
+
+Each example fetches a DataFrame (`sources/`), builds a suite
+(`expectations/`) and calls `halld_ge.validate.validate()`. Adding a check is
+one line in an `expectations/` module; adding a data kind is one file each in
+`sources/`, `expectations/` and `examples/`.
+
+## Results
+
+- Terminal: pass/fail per suite, one line per failed expectation.
+- `results/<run_name>.json`: the raw validation result.
+- `gx/uncommitted/data_docs/local_site/index.html`: all validations across
+  all sources in one sortable index, plus a contract page per suite.
+  Publish with `uv run halld_ge/publish_docs.py <dir>`; bound the history
+  with `uv run halld_ge/prune_validations.py`.
+- `results/validations.sqlite`: one row per expectation per run.
+  `sh grafana/run_grafana.sh` starts a provisioned Grafana on
+  http://localhost:3000 with pass-rate and drift panels over it.
+
+## Documentation
+
+- [docs/design.md](docs/design.md) — engine choice, row grain per data kind,
+  what GE does not cover.
+- [docs/operations.md](docs/operations.md) — connections, run modes, where
+  thresholds come from, hosting and pruning.

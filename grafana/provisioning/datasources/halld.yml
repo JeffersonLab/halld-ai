@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  - name: halld-validations
+    uid: halld-sqlite
+    type: frser-sqlite-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      # Where run_grafana.sh mounts the repo's results/ directory.
+      path: /var/lib/halld-results/validations.sqlite

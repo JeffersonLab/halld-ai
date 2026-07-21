@@ -98,7 +98,7 @@ def build(name: str = "rcdb_run_conditions") -> ExpectationSuite:
             max_value=1_352.0,
             meta=_meta(
                 "Comparable",
-                f"operating current drift guard; {SEED}: median 1,348.8 A",
+                f"drift bound on the operating current; {SEED}: median 1,348.8 A",
             ),
         ),
         # target_type: one of the states the target controls can report.
@@ -126,7 +126,7 @@ def build(name: str = "rcdb_run_conditions") -> ExpectationSuite:
             mostly=0.9,
             meta=_meta(
                 "Anomalies",
-                f"DAQ-crash rate guard; {SEED}: 96% of production runs ended cleanly",
+                f"bound on the DAQ-crash rate; {SEED}: 96% of production runs ended cleanly",
             ),
         ),
         # polarization_angle: one of the known diamond orientations

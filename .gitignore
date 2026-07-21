@@ -8,12 +8,6 @@ __pycache__/
 data/
 !data/.gitkeep
 
-# GE outputs (results, Data Docs, local store) — NOT versioned (see docs/policy.md)
+# GE outputs (results, Data Docs, local store) — NOT versioned (see docs/operations.md)
 gx/uncommitted/
 results/
-
-# slide build artifacts
-docs/slides/node_modules/
-docs/slides/package-lock.json
-docs/slides/img/
-docs/slides/*.pdf

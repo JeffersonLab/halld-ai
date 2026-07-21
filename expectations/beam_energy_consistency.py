@@ -1,9 +1,9 @@
 """Cross-database check: RCDB beam energy vs CCDB endpoint energy.
 
 The same physical quantity is stored twice, in different units: RCDB
-``beam_energy`` is the EPICS readback in MeV (11,686.2 for the seed
-period), CCDB ``PHOTON_BEAM_ENDPOINT_ENERGY`` is the calibration value in
-GeV (11.683). A range expectation written for one unit fails against the
+``beam_energy`` is the per-run EPICS readback in MeV (11,683-11,688 across
+the seed period), CCDB ``PHOTON_BEAM_ENDPOINT_ENERGY`` is the calibration
+value in GeV (11.683). A range expectation written for one unit fails against the
 other — mistaking the two is exactly the error this suite exists to catch.
 
 The suite runs on a per-run merged frame built in

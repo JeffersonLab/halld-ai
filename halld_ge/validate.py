@@ -19,6 +19,11 @@ from great_expectations.checkpoint import Checkpoint
 from great_expectations.checkpoint.checkpoint import CheckpointResult
 from great_expectations.core.expectation_suite import ExpectationSuite
 from great_expectations.core.run_identifier import RunIdentifier
+from great_expectations.data_context.types.resource_identifiers import (
+    ExpectationSuiteIdentifier,
+)
+
+from halld_ge import results_table
 
 # Repo root. The GE project lives in <repo>/gx, raw result JSON in
 # <repo>/results.
@@ -92,11 +97,20 @@ def validate(
     out = RESULTS_DIR / f"{run_name}.json"
     out.write_text(json.dumps(result.describe_dict(), indent=2, default=str))
 
-    context.build_data_docs()
+    exported_rows = results_table.append(result, stage=source)
+
+    # Incremental Data Docs build: render only this run's result pages and
+    # this suite's contract page. A full build renders every result ever
+    # stored and gets slower with each run; the index is refreshed either way.
+    context.build_data_docs(
+        resource_identifiers=list(result.run_results.keys())
+        + [ExpectationSuiteIdentifier(name=suite.name)]
+    )
 
     print(f"[validate] {suite.name}  success={result.success}")
     _print_failures(result)
     print(f"[results]  {out.relative_to(REPO)}")
+    print(f"[trends]   {exported_rows} rows -> {results_table.DB_PATH.relative_to(REPO)}")
     docs = REPO / "gx" / "uncommitted" / "data_docs" / "local_site" / "index.html"
     if docs.exists():
         print(f"[datadocs] {docs.relative_to(REPO)}")
